@@ -1,0 +1,73 @@
+// All combinations: 5 notifications × 4 senders = 20 classes
+// I will show a sample of each notification with all 4 senders,
+// you can imagine similarly for all 5 notifications.
+
+class ErrorNotificationEmail {
+    public void notifyUser(String message) {
+        System.out.println("Email sent: ERROR: " + message);
+    }
+}
+
+class ErrorNotificationSMS {
+    public void notifyUser(String message) {
+        System.out.println("SMS sent: ERROR: " + message);
+    }
+}
+
+class ErrorNotificationWhatsApp {
+    public void notifyUser(String message) {
+        System.out.println("WhatsApp sent: ERROR: " + message);
+    }
+}
+
+class ErrorNotificationSlack {
+    public void notifyUser(String message) {
+        System.out.println("Slack message sent: ERROR: " + message);
+    }
+}
+
+// Repeat for InfoNotification
+
+class InfoNotificationEmail {
+    public void notifyUser(String message) {
+        System.out.println("Email sent: INFO: " + message);
+    }
+}
+
+class InfoNotificationSMS {
+    public void notifyUser(String message) {
+        System.out.println("SMS sent: INFO: " + message);
+    }
+}
+
+class InfoNotificationWhatsApp {
+    public void notifyUser(String message) {
+        System.out.println("WhatsApp sent: INFO: " + message);
+    }
+}
+
+class InfoNotificationSlack {
+    public void notifyUser(String message) {
+        System.out.println("Slack message sent: INFO: " + message);
+    }
+}
+
+// Similarly, you would create WarningNotificationEmail, WarningNotificationSMS, ... and so on for DebugNotification and SuccessNotification
+
+public class WithoutBridgeDemo {
+    public static void main(String[] args) {
+        ErrorNotificationEmail errorEmail = new ErrorNotificationEmail();
+        errorEmail.notifyUser("Server down!");
+
+        InfoNotificationSMS infoSms = new InfoNotificationSMS();
+        infoSms.notifyUser("Daily report ready.");
+
+        ErrorNotificationWhatsApp errorWhatsApp = new ErrorNotificationWhatsApp();
+        errorWhatsApp.notifyUser("Disk space low.");
+
+        InfoNotificationSlack infoSlack = new InfoNotificationSlack();
+        infoSlack.notifyUser("Backup completed.");
+        
+        // You would create and use other combinations similarly...
+    }
+}

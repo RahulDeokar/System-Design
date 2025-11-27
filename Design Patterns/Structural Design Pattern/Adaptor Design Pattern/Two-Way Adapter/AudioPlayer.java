@@ -1,0 +1,3 @@
+interface AudioPlayer {
+    void playAudio();
+}
